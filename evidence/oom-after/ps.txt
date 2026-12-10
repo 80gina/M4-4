@@ -1,0 +1,29 @@
+$ ps -ef | grep agent-leak-app
+root        1632    1607  0 15:14 ?        00:00:00 /usr/bin/qemu-x86_64 /usr/bin/su su agent-admin -c cd /home/agent-admin/agent-app && AGENT_HOME=/home/agent-admin/agent-app AGENT_PORT=15034 AGENT_UPLOAD_DIR=/home/agent-admin/agent-app/upload_files AGENT_KEY_PATH=/home/agent-admin/agent-app/api_keys AGENT_LOG_DIR=/var/log/agent-app MEMORY_LIMIT=512 CPU_MAX_OCCUPY=50 MULTI_THREAD_ENABLE=false PYTHONUNBUFFERED=1 exec /home/agent-admin/agent-app/agent-leak-app
+agent-a+    1638    1632  0 15:14 ?        00:00:00 /usr/bin/qemu-x86_64 /home/agent-admin/agent-app/agent-leak-app /home/agent-admin/agent-app/agent-leak-app
+agent-a+    1642    1638  6 15:14 ?        00:00:12 /usr/bin/qemu-x86_64 /home/agent-admin/agent-app/agent-leak-app /home/agent-admin/agent-app/agent-leak-app
+root        1645    1607  0 15:14 ?        00:00:01 /usr/bin/qemu-x86_64 /usr/bin/bash bash /home/agent-admin/proc_monitor.sh /home/agent-admin/agent-app/agent-leak-app 3 /tmp/cases/oom-after/proc.log
+$ ps -L -p 1638 -o pid,tid,stat,%cpu,%mem,time,wchan:20,comm
+    PID     TID STAT %CPU %MEM     TIME WCHAN                COMMAND
+   1638    1638 Ssl   0.1  0.1 00:00:00 -                    agent-leak-app
+   1638    1641 Ssl   0.0  0.1 00:00:00 -                    agent-leak-app
+$ ps -L -p 1642 -o pid,tid,stat,%cpu,%mem,time,wchan:20,comm
+    PID     TID STAT %CPU %MEM     TIME WCHAN                COMMAND
+   1642    1642 SNl   0.4  6.9 00:00:00 -                    agent-leak-app
+   1642    1644 Sl    0.0  6.9 00:00:00 -                    agent-leak-app
+   1642    1701 RNl   4.7  6.9 00:00:09 -                    agent-leak-app
+   1642    1702 SNl   1.0  6.9 00:00:02 -                    agent-leak-app
+$ top -H -b -n 1  (agent 프로세스의 스레드)
+top - 15:17:45 up  1:16,  0 user,  load average: 0.49, 0.62, 0.40
+Threads:  22 total,   1 running,  19 sleeping,   0 stopped,   2 zombie
+%Cpu(s):  1.7 us,  1.1 sy,  0.0 ni, 97.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7726.5 total,   4871.9 free,   1809.6 used,   1239.5 buff/cache     
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   5916.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   1638 agent-a+  20   0  149944   8656   4448 S   0.0   0.1   0:00.35 agent-l+
+   1641 agent-a+  20   0  149944   8656   4448 S   0.0   0.1   0:00.00 agent-l+
+   1642 agent-a+  30  10  916196 560492  14268 S   0.0   7.1   0:00.82 agent-l+
+   1644 agent-a+  20   0  916196 560492  14268 S   0.0   7.1   0:00.00 agent-l+
+   1701 agent-a+  30  10  916196 560492  14268 S   0.0   7.1   0:09.36 agent-l+
+   1702 agent-a+  30  10  916196 560492  14268 S   0.0   7.1   0:02.07 agent-l+
