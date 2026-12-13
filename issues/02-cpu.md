@@ -82,3 +82,34 @@ After 실행에서는 40%에 닿으면 부하를 낮췄다가 다시 올렸다:
 2026-12-10 15:19:36,026 [INFO] [CpuWorker] Current Load: 13.05%
 2026-12-10 15:19:39,174 [INFO] [CpuWorker] Current Load: 16.38%
 ```
+
+## 5. monitor.sh 관제 결과
+
+[bin/monitor.sh](../bin/monitor.sh)로 2026-12-12에 같은 조건을 다시 실행했다. 전체 기록은 `evidence/monitor/`에 있다.
+
+Before (`CPU_MAX_OCCUPY=100`): 28초 만에 종료, 종료 코드 143
+
+```text
+[2026-12-12 13:03:35] PROCESS:agent-leak-app PID:4889 CPU:4.0% RSS_MB:44.9 SYS_CPU:4.8% SYS_MEM:20.9% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:38] PROCESS:agent-leak-app PID:4889 CPU:2.0% RSS_MB:44.9 SYS_CPU:4.9% SYS_MEM:21.2% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:41] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:5.1% SYS_MEM:20.8% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:44] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:5.7% SYS_MEM:20.7% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:47] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:2.4% SYS_MEM:20.2% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:50] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:4.8% SYS_MEM:20.3% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:53] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:2.0% SYS_MEM:20.1% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:55] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:4.5% SYS_MEM:19.4% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:58] PROCESS:agent-leak-app PID:4889 CPU:0.0% RSS_MB:44.9 SYS_CPU:3.8% SYS_MEM:19.2% DISK_USED:1% FIREWALL:inactive
+```
+
+After (`CPU_MAX_OCCUPY=40`): 90초가 지나도 실행 중 (관찰 종료를 위해 중지). 관제 32회 가운데 프로세스 CPU 최고값은 19.0%였다.
+
+`top`이 잡은 순간 급상승 (After 실행 중, `agent-leak-app` 72.7%):
+
+```text
+13:05:16
+%Cpu(s):  1.4 us,  1.4 sy,  2.7 ni, 94.6 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   6254 agent-a+  30  10  326380  74148  14364 S  72.7   0.9   0:02.92 agent-l+
+```
+
+**증거의 한계:** 운영체제에서 잰 CPU는 앱이 로그에 적는 부하(`Current Load`)보다 낮다. 급상승은 짧은 순간에만 나타나 몇 초 간격의 측정에는 잘 잡히지 않았고, 종료 조건(Watchdog)은 앱이 스스로 계산한 값을 기준으로 동작하는 것으로 추정한다. x86용 앱을 ARM PC에서 흉내 내어 실행한 환경이라는 점도 영향을 줄 수 있다.

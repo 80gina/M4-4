@@ -1,0 +1,41 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=1001)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-12 13:03:33,248 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-12 13:03:33,251 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-12 13:03:35,254 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-12-12 13:03:35,271 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-12 13:03:38,389 [INFO] [CpuWorker] Current Load: 12.65%
+2026-12-12 13:03:41,494 [INFO] [CpuWorker] Current Load: 19.94%
+2026-12-12 13:03:44,598 [INFO] [CpuWorker] Current Load: 21.19%
+2026-12-12 13:03:47,703 [INFO] [CpuWorker] Current Load: 28.34%
+2026-12-12 13:03:50,810 [INFO] [CpuWorker] Current Load: 38.33%
+2026-12-12 13:03:53,916 [INFO] [CpuWorker] Current Load: 40.92%
+2026-12-12 13:03:57,022 [INFO] [CpuWorker] Current Load: 45.23%
+2026-12-12 13:04:00,126 [INFO] [CpuWorker] Current Load: 51.88%
+2026-12-12 13:04:00,229 [CRITICAL] [CpuWorker] CPU Threshold Violated! (51.88%).
+Terminated

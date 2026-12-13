@@ -17,3 +17,8 @@
 ## 앱 실행 조건
 
 `AGENT_HOME`, `AGENT_PORT=15034`, `AGENT_UPLOAD_DIR`, `AGENT_KEY_PATH`, `AGENT_LOG_DIR`, `MEMORY_LIMIT`(50~512), `CPU_MAX_OCCUPY`(10~100), `MULTI_THREAD_ENABLE`와 키 파일 `$AGENT_KEY_PATH/secret.key`가 필요합니다.
+
+## 보너스와 관제 스크립트
+
+- [스케줄링 방식 추론](issues/04-scheduling.md)
+- [bin/monitor.sh](bin/monitor.sh): 대상 프로세스의 CPU·메모리 기록. `while true; do bash monitor.sh; sleep 1; done`

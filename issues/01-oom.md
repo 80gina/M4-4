@@ -65,3 +65,28 @@ After 실행에서는 한도에 닿았을 때 종료하지 않고 캐시를 비�
 ```
 
 - 한도를 올리는 것은 임시 조치다. 근본적으로는 쌓이는 데이터를 해제하거나 크기를 제한하도록 코드를 고쳐야 한다.
+
+## 5. monitor.sh 관제 결과
+
+대상 프로세스의 CPU·물리 메모리(RSS)를 남기도록 [bin/monitor.sh](../bin/monitor.sh)를 고쳐, 2026-12-12에 같은 조건으로 다시 실행했다. 전체 기록은 `evidence/monitor/`에 있다.
+
+Before (`MEMORY_LIMIT=100`): 15초 만에 종료, 종료 코드 137
+
+```text
+[2026-12-12 13:01:33] PROCESS:agent-leak-app PID:49 CPU:11.0% RSS_MB:70.0 SYS_CPU:4.2% SYS_MEM:20.7% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:01:36] PROCESS:agent-leak-app PID:49 CPU:12.0% RSS_MB:95.0 SYS_CPU:6.2% SYS_MEM:22.0% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:01:39] PROCESS:agent-leak-app PID:49 CPU:0.0% RSS_MB:103.9 SYS_CPU:5.1% SYS_MEM:22.2% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:01:42] PROCESS:agent-leak-app PID:49 CPU:0.0% RSS_MB:120.0 SYS_CPU:4.4% SYS_MEM:22.8% DISK_USED:1% FIREWALL:inactive
+```
+
+After (`MEMORY_LIMIT=512`): 메모리가 547.5MB까지 오른 뒤 캐시를 비워 다시 내려갔고 프로세스는 살아 있었다.
+
+```text
+[2026-12-12 13:02:43] PROCESS:agent-leak-app PID:675 CPU:13.0% RSS_MB:472.5 SYS_CPU:7.1% SYS_MEM:23.4% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:02:46] PROCESS:agent-leak-app PID:675 CPU:16.0% RSS_MB:497.5 SYS_CPU:4.2% SYS_MEM:24.1% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:02:49] PROCESS:agent-leak-app PID:675 CPU:27.0% RSS_MB:522.5 SYS_CPU:7.4% SYS_MEM:25.1% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:02:52] PROCESS:agent-leak-app PID:675 CPU:15.0% RSS_MB:547.5 SYS_CPU:4.9% SYS_MEM:25.2% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:02:55] PROCESS:agent-leak-app PID:675 CPU:5.0% RSS_MB:47.4 SYS_CPU:6.3% SYS_MEM:26.4% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:02:58] PROCESS:agent-leak-app PID:675 CPU:0.0% RSS_MB:47.4 SYS_CPU:7.1% SYS_MEM:19.9% DISK_USED:1% FIREWALL:inactive
+[2026-12-12 13:03:01] PROCESS:agent-leak-app PID:675 CPU:14.0% RSS_MB:72.4 SYS_CPU:6.5% SYS_MEM:21.1% DISK_USED:1% FIREWALL:inactive
+```
