@@ -22,3 +22,8 @@
 
 - [스케줄링 방식 추론](issues/04-scheduling.md)
 - [bin/monitor.sh](bin/monitor.sh): 대상 프로세스의 CPU·메모리 기록. `while true; do bash monitor.sh; sleep 1; done`
+
+## 발표 자료
+
+- 발표자료: [docs/발표자료.md](docs/발표자료.md)
+- 시연 시나리오: [docs/시연시나리오.md](docs/시연시나리오.md)
