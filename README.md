@@ -8,6 +8,10 @@
 | [CPU 과점유](issues/02-cpu.md) | 39초 만에 종료 | CPU_MAX_OCCUPY 100 → 40 | 200초 넘게 생존 |
 | [Deadlock](issues/03-deadlock.md) | 프로세스는 있는데 멈춤 | MULTI_THREAD_ENABLE true → false | 계속 진행 |
 
+## 🩺 사전평가 지적별 답
+
+평가 항목 20개의 부족한 점·보완을 번호별로 답했습니다: [docs/평가보완.md](docs/평가보완.md)
+
 ## 📚 미션 답안
 
 모든 답은 [docs/미션답안.md](docs/미션답안.md)에 모았습니다.
