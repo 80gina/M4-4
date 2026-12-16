@@ -8,6 +8,24 @@
 | [CPU 과점유](issues/02-cpu.md) | 39초 만에 종료 | CPU_MAX_OCCUPY 100 → 40 | 200초 넘게 생존 |
 | [Deadlock](issues/03-deadlock.md) | 프로세스는 있는데 멈춤 | MULTI_THREAD_ENABLE true → false | 계속 진행 |
 
+## 📚 미션 답안
+
+모든 답은 [docs/미션답안.md](docs/미션답안.md)에 모았습니다.
+
+| 질문 | 링크 |
+| --- | --- |
+| 📄 Before / After 요약 | [답 보기](docs/미션답안.md#한눈에-보는-before--after) |
+| ▶️ OOM은 왜 죽었나 | [답 보기](docs/미션답안.md#r2-oom-메모리-누수) |
+| ▶️ CPU는 왜 종료됐나 | [답 보기](docs/미션답안.md#r3-cpu-과점유) |
+| ▶️ 교착상태는 어떻게 알아냈나 | [답 보기](docs/미션답안.md#r4-교착상태) |
+| ✏️ 메모리 구조와 누수의 영향 | [답 보기](docs/미션답안.md#g1-메모리-구조와-누수가-시스템에-주는-영향) |
+| ✏️ CPU 과점유와 지연 | [답 보기](docs/미션답안.md#g2-cpu-과점유가-시스템-지연을-만드는-원리) |
+| 🔗 monitor.sh 개선안 | [답 보기](docs/미션답안.md#m-monitorsh-개선안) |
+| ✏️ 동시 장애 우선순위 | [답 보기](docs/미션답안.md#p-세-장애가-동시에-나면-무엇부터) |
+| 🔗 코드 수준 개선 | [답 보기](docs/미션답안.md#c-코드-수준-개선) |
+| ▶️ 재수행하며 달라진 점 | [답 보기](docs/미션답안.md#d-재수행하며-달라진-점) |
+| 🩺 사전평가 보완 | [답 보기](docs/미션답안.md#e-사전평가-보완) |
+
 ## 실행 환경
 
 - Docker 컨테이너 Ubuntu 24.04, x86_64 에뮬레이션 (앱이 x86용이고 GLIBC 2.38 이상이 필요함)
@@ -22,6 +40,10 @@
 
 - [스케줄링 방식 추론](issues/04-scheduling.md)
 - [bin/monitor.sh](bin/monitor.sh): 대상 프로세스의 CPU·메모리 기록. `while true; do bash monitor.sh; sleep 1; done`
+
+- [bin/monitor_v2.sh](bin/monitor_v2.sh): 1초 간격 관제와 경보(개선판)
+- [scripts/재실행.sh](scripts/재실행.sh), 결과 [evidence/rerun](evidence/rerun)
+- [examples/](examples): 누수·교착상태를 코드에서 고치는 예제
 
 ## 발표 자료
 

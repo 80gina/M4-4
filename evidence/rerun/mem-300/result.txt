@@ -1,0 +1,1 @@
+MEMORY_LIMIT=300 CPU_MAX_OCCUPY=50 MULTI_THREAD_ENABLE=false -> 82초 관찰, 실행 중 (직접 중지)

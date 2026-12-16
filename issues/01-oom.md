@@ -90,3 +90,17 @@ After (`MEMORY_LIMIT=512`): 메모리가 547.5MB까지 오른 뒤 캐시를 비�
 [2026-12-12 13:02:58] PROCESS:agent-leak-app PID:675 CPU:0.0% RSS_MB:47.4 SYS_CPU:7.1% SYS_MEM:19.9% DISK_USED:1% FIREWALL:inactive
 [2026-12-12 13:03:01] PROCESS:agent-leak-app PID:675 CPU:14.0% RSS_MB:72.4 SYS_CPU:6.5% SYS_MEM:21.1% DISK_USED:1% FIREWALL:inactive
 ```
+
+## 6. 재수행과 개선 (2026-12-16)
+
+AI(Claude)가 [monitor_v2.sh](../bin/monitor_v2.sh)로 다시 실행했다. 원본: [evidence/rerun](../evidence/rerun).
+
+**RSS와 종료 시점 한 줄 비교:** RSS 44.9 → 69.9 → 94.9 → 119.9MB(Heap 25 → 75MB)로 오르다가, 75% 경보(11:08:14) **4초 뒤** 11:08:18에 종료(14초, 종료 코드 137).
+
+| MEMORY_LIMIT | 100MB | 256MB | 300MB | 512MB |
+| --- | --- | --- | --- | --- |
+| 결과 | ❌ 14초 종료 | ❌ 35초 종료 | ✅ 82초 생존, 캐시 비움 | ✅ 생존(앞 실험) |
+
+**권장값:** 부팅 화면의 `Recommend Over 256MB`는 "256 **초과**"다. 256으로는 `275MB >= 256MB`로 종료됐고 300은 캐시를 비우며 살아남았다. 여유를 두고 512를 쓰되, 누수를 고치기 전까지의 임시 조치다.
+
+**코드 수준 개선(예시):** 제공 앱의 코드는 보지 않았다. 같은 증상을 흉내 낸 [examples/leak_fix.py](../examples/leak_fix.py)에서 계속 쌓는 `list`는 100MB까지 늘고, 크기를 제한한 `deque(maxlen=20)`은 20MB를 유지했다.

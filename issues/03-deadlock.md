@@ -113,3 +113,12 @@ After 실행의 로그 (계속 진행됨):
 ```
 
 - 근본적인 해결: 모든 스레드가 자원을 같은 순서(A 다음 B)로 잡게 하면 순환 대기가 생기지 않는다. 일정 시간 못 잡으면 포기하고 놓는 방법도 있다.
+
+## 5. 재수행과 개선 (2026-12-16)
+
+AI(Claude)가 [monitor_v2.sh](../bin/monitor_v2.sh)로 다시 실행했다. 원본: [evidence/rerun](../evidence/rerun).
+
+- 두 스레드의 `WAITING ... (Status: BLOCKED)`는 11:09:13에 찍혔고, **15초 동안** 로그·CPU·메모리 변화가 없자 11:09:28에 `[ALERT][DEADLOCK?]`가 울렸다. 기존 관제는 "프로세스가 있음"만 보여서 이 상태를 정상으로 볼 수 있다.
+- 그때 `THREADS:4 STATE:S CPU:0.0% RSS_MB:45.2`.
+
+**코드 수준 개선(예시):** 제공 앱의 코드는 보지 않았다. 같은 모양을 만든 [examples/deadlock_fix.py](../examples/deadlock_fix.py)에서 A→B와 B→A로 잠그면 한 스레드가 1초 동안 자원을 못 잡았고, 둘 다 A→B 순서로 잠그면 둘 다 끝났다. 시간 제한(`acquire(timeout=1)`)은 영원히 멈추는 것을 막는다.
